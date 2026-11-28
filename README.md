@@ -12,6 +12,8 @@
 - **工程全局快照**：统计工程资产分布、核心场景与 Build 配置、待推进任务焦点及资源异常告警。
 - **研发节奏热力图**：结合近 20 周 Git 提交历史与磁盘工程文件更新事件（支持弹窗展开查看 26 周全视图与每日改动明细）。
 
+![研发总览与活动热力图](docs/images/overview.png)
+
 ### 2. 外部 AI 计划桥接（Local REST + Streamable HTTP MCP）
 - 应用启动时在本地回环地址 `127.0.0.1:17890–17910` 自动启动本地桥接服务：
   - **MCP 端点**：`POST /mcp`（暴露工具 `get_project_plan`、`create_plan_task`、`update_plan_task`、`delete_plan_task`、`get_project_summary`、`read_or_write_doc`）
@@ -24,6 +26,8 @@
 - **Console 排错闭环**：筛选错误/警告与展开堆栈，一键 **「复制报错给外部 AI」** 或 **「记入计划」**。
 - **按需活场景树 & 底层指令集**：切换至「活场景树」时按需拉取 Hierarchy 并支持点击在 Unity 中高亮选中；完整底层 CLI 指令与智能参数表单收纳于独立「底层指令集」页签。
 
+![Unity 编辑器实时控制](docs/images/live-control.png)
+
 ### 4. 视觉资产浏览器与 3D 交互预览
 - **图库网格 / 紧凑清单双视图**：支持工程目录树导航、**「仅项目核心 / Git 变动 / 全部 / 孤儿告警」** 过滤。
 - **离线实时可视化**：
@@ -32,14 +36,26 @@
   - 音频（WAV / MP3 / OGG）：内嵌点击试听；
   - **3D 模型（FBX / OBJ / GLB / GLTF）**：按需动态懒加载 Three.js WebGL 交互视口，支持拖拽旋转/缩放、素模与线框切换、三角面数与实际包围盒尺寸检查、内嵌骨骼动画 Clip 播放及大弹窗查看（带 12MB 自动预览阈值与 40MB 安全上限保护）。
 
+| 贴图图库与导入参数微调 | `.fbx` 模型实时 3D 交互视口 |
+| :---: | :---: |
+| ![贴图图库与导入参数微调](docs/images/assets-textures.jpg) | ![FBX 模型实时 3D 交互视口](docs/images/assets-fbx-3d.jpg) |
+
 ### 5. 场景环境体检与视觉资产墙
 - **核心场景过滤与 Build 关联**：默认聚焦核心工程场景（隐藏第三方插件 Demo 场景，可随时切回全部）。
 - **光影氛围与暗坑排雷**：直接流式解析 `.unity` YAML 提取主方向光色值/强度、环境光 Ambient、Fog 雾色与密度、Skybox 天空盒材质、Camera / AudioListener / Canvas / Collider / Particle / Terrain 构成；离线排查多激活 `AudioListener` 冲突、Build 未启用或未加入构建、异常引用等。
 - **场景视觉资产墙 & 关系图**：按 Prefab / 材质球 / 贴图 / 音频与 SO 分类展示场景内资产（替代纯文字路径），并支持一键在 Unity 中打开、加入/移出 Build 与场景依赖关系图放大查看。
 
-### 6. SO 数值工坊、文档与工作流看板
+![场景环境体检与视觉资产墙](docs/images/scenes.jpg)
+
+### 6. SO 数值工坊、工作流看板与文档中心
 - **ScriptableObject 数值工坊**：解析 C# 源码中的字段、`[Header]`、`[Tooltip]`、`[Range]` 与枚举定义，提供表单与表格视图编辑 `.asset` 参数并实时对比。
 - **工作流与文档中心**：基于 `.devhub/ROADMAP.md` 与 `.devhub/docs/` 管理任务看板和策划文档，支持 `@` 引用工程资产、双向反向链接、`Ctrl / Cmd + K` 全局快速跳转及 Git Diff / Unity SmartMerge 状态检查。
+
+![SO 数据工坊](docs/images/so-studio.png)
+
+| 工作流任务看板 | 研发文档与大纲引用 |
+| :---: | :---: |
+| ![工作流任务看板](docs/images/workflow.png) | ![研发文档与大纲引用](docs/images/docs.jpg) |
 
 ---
 
@@ -47,6 +63,7 @@
 
 ```text
 unity-forge/
+├── docs/images/           # README 功能预览截图
 ├── src/
 │   ├── components/
 │   │   ├── assets/        # 资产浏览条目、微调面板、Three.js 3D 视口预览
