@@ -38,14 +38,14 @@
 
 | 贴图图库与导入参数微调 | `.fbx` 模型实时 3D 交互视口 |
 | :---: | :---: |
-| ![贴图图库与导入参数微调](docs/images/assets-textures.jpg) | ![FBX 模型实时 3D 交互视口](docs/images/assets-fbx-3d.jpg) |
+| ![贴图图库与导入参数微调](docs/images/assets-textures.png) | ![FBX 模型实时 3D 交互视口](docs/images/assets-fbx-3d.png) |
 
 ### 5. 场景环境体检与视觉资产墙
 - **核心场景过滤与 Build 关联**：默认聚焦核心工程场景（隐藏第三方插件 Demo 场景，可随时切回全部）。
 - **光影氛围与暗坑排雷**：直接流式解析 `.unity` YAML 提取主方向光色值/强度、环境光 Ambient、Fog 雾色与密度、Skybox 天空盒材质、Camera / AudioListener / Canvas / Collider / Particle / Terrain 构成；离线排查多激活 `AudioListener` 冲突、Build 未启用或未加入构建、异常引用等。
 - **场景视觉资产墙 & 关系图**：按 Prefab / 材质球 / 贴图 / 音频与 SO 分类展示场景内资产（替代纯文字路径），并支持一键在 Unity 中打开、加入/移出 Build 与场景依赖关系图放大查看。
 
-![场景环境体检与视觉资产墙](docs/images/scenes.jpg)
+![场景环境体检与视觉资产墙](docs/images/scenes.png)
 
 ### 6. SO 数值工坊、工作流看板与文档中心
 - **ScriptableObject 数值工坊**：解析 C# 源码中的字段、`[Header]`、`[Tooltip]`、`[Range]` 与枚举定义，提供表单与表格视图编辑 `.asset` 参数并实时对比。
@@ -55,7 +55,7 @@
 
 | 工作流任务看板 | 研发文档与大纲引用 |
 | :---: | :---: |
-| ![工作流任务看板](docs/images/workflow.png) | ![研发文档与大纲引用](docs/images/docs.jpg) |
+| ![工作流任务看板](docs/images/workflow.png) | ![研发文档与大纲引用](docs/images/docs.png) |
 
 ---
 
